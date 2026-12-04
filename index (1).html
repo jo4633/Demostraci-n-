@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
+  <title>Nori House — Cocina japonesa contemporánea | Sitio de demostración</title>
+  <meta name="description" content="Nori House: sushi, ramen e izakaya de temporada en un espacio sereno. Carta de autor, sake seleccionado y reservas por WhatsApp. Sitio de demostración.">
+  <meta name="theme-color" content="#f4efe4">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Sitio de demostración">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nori House — Cocina japonesa contemporánea">
+  <meta property="og:description" content="Sushi, ramen e izakaya de temporada. Sitio de demostración.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=1600&h=1000&q=80">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a17'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23c23a2b'/%3E%3C/svg%3E">
+
+  <style>
+    /* =========================================================
+       Nori House — Cocina japonesa contemporánea
+       Sitio de demostración · HTML + CSS + JS en un único archivo
+       ========================================================= */
+
+    :root {
+      --bg: #f4efe4;
+      --bg-2: #efe8d9;
+      --paper: #fbf8f1;
+      --ink: #1b1a17;
+      --ink-2: #2a2823;
+      --muted: #6f6a5c;
+      --red: #c23a2b;
+      --red-2: #9f2e21;
+      --cream: #f4efe4;
+      --line: rgba(27, 26, 23, 0.14);
+      --line-soft: rgba(27, 26, 23, 0.08);
+      --shadow: 0 30px 60px -34px rgba(27, 26, 23, 0.5);
+      --radius: 4px;
+      --container: 1220px;
+      --display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 1rem;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--display);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    p { color: var(--muted); }
+
+    ::selection { background: var(--red); color: #fff; }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      z-index: 300;
+      background: var(--red);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* ---------- Layout ---------- */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+    }
+
+    .section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
+    section[id] { scroll-margin-top: 84px; }
+    .section--tint { background: var(--bg-2); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.34em;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .section__head { max-width: 720px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .section__head h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin: 0.7rem 0 1rem; }
+    .section__lead { font-size: 1.06rem; max-width: 560px; }
+
+    /* ---------- Botones ---------- */
+    .btn {
+      --py: 0.85rem;
+      --px: 1.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: var(--py) var(--px);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      transition: transform 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+      white-space: nowrap;
+    }
+    .btn--solid {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 16px 34px -16px rgba(194, 58, 43, 0.85);
+    }
+    .btn--solid:hover { background: var(--red-2); transform: translateY(-2px); }
+    .btn--line {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .btn--line:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+    .btn--ghost-light {
+      border-color: rgba(244, 239, 228, 0.5);
+      color: var(--cream);
+    }
+    .btn--ghost-light:hover { background: var(--cream); color: var(--ink); transform: translateY(-2px); }
+    .btn--sm { --py: 0.6rem; --px: 1.15rem; font-size: 0.76rem; }
+    .icon { width: 20px; height: 20px; flex: 0 0 auto; display: block; }
+    .icon--fill { fill: currentColor; }
+    .icon--stroke { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      padding: 1.1rem 0;
+      padding-top: calc(1.1rem + env(safe-area-inset-top, 0px));
+      transition: background 0.4s var(--ease), padding 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.is-scrolled {
+      background: rgba(244, 239, 228, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line-soft);
+      padding: 0.65rem 0;
+      padding-top: calc(0.65rem + env(safe-area-inset-top, 0px));
+    }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+
+    .brand { display: inline-flex; align-items: center; gap: 0.65rem; }
+    .brand__dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--red);
+      flex: 0 0 auto;
+      transition: background 0.4s var(--ease);
+    }
+    .brand__text {
+      font-family: var(--sans);
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      color: var(--cream);
+      transition: color 0.4s var(--ease);
+    }
+    .brand__kanji {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      color: var(--red);
+      line-height: 1;
+    }
+    .site-header.is-scrolled .brand__text { color: var(--ink); }
+
+    .nav__menu ul { display: flex; gap: clamp(1.3rem, 2.6vw, 2.6rem); }
+    .nav__menu a {
+      position: relative;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      padding: 0.35rem 0;
+      transition: color 0.35s var(--ease);
+    }
+    .nav__menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 1px;
+      width: 0;
+      background: var(--red);
+      transition: width 0.35s var(--ease);
+    }
+    .nav__menu a:hover::after { width: 100%; }
+    .site-header.is-scrolled .nav__menu a { color: var(--ink); }
+    .nav__menu a:hover { color: var(--red); }
+
+    .nav__actions { display: flex; align-items: center; gap: 0.7rem; }
+
+    .nav__toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: rgba(244, 239, 228, 0.7);
+    }
+    .nav__toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--ink);
+      transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+    }
+    .nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 9rem 0 5.5rem;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      animation: heroZoom 26s var(--ease) infinite alternate;
+      will-change: transform;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.06); }
+      to { transform: scale(1.16); }
+    }
+    .hero__veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(20, 18, 15, 0.66) 0%, rgba(20, 18, 15, 0.42) 42%, rgba(20, 18, 15, 0.5) 74%, var(--bg) 100%),
+        radial-gradient(90% 70% at 80% 15%, rgba(194, 58, 43, 0.28), transparent 60%);
+    }
+    .hero__inner { position: relative; z-index: 2; max-width: 820px; }
+    .hero__eyebrow {
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: 0.4em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .hero__eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--red); }
+    .hero__title {
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero__title em { color: var(--red); font-style: italic; }
+    .hero__lead {
+      max-width: 520px;
+      margin: 1.6rem 0 2.5rem;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: rgba(244, 239, 228, 0.88);
+    }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+    .hero__seal {
+      position: absolute;
+      z-index: 2;
+      top: 22%;
+      right: clamp(1.5rem, 6vw, 5rem);
+      width: 74px;
+      height: 74px;
+      display: grid;
+      place-items: center;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--display);
+      font-size: 2.1rem;
+      line-height: 1;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px -18px rgba(194, 58, 43, 0.9);
+      transform: rotate(-6deg);
+    }
+    .hero__vertical {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: clamp(0.4rem, 2vw, 1.4rem);
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      letter-spacing: 0.5em;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: rgba(244, 239, 228, 0.7);
+    }
+    .hero__scroll {
+      position: absolute;
+      z-index: 2;
+      bottom: 2rem;
+      right: clamp(1.5rem, 6vw, 5rem);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.64rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .hero__scroll span {
+      width: 1px;
+      height: 54px;
+      background: linear-gradient(180deg, var(--red), transparent);
+      animation: scrollPulse 2.2s var(--ease) infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.6); }
+    }
+
+    /* ---------- Marquee ---------- */
+    .marquee {
+      background: var(--ink);
+      color: var(--cream);
+      overflow: hidden;
+      padding: 1rem 0;
+    }
+    .marquee__track {
+      display: flex;
+      gap: 2.4rem;
+      white-space: nowrap;
+      width: max-content;
+      animation: slide 30s linear infinite;
+    }
+    .marquee__track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.4rem;
+      font-family: var(--display);
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .marquee__track span::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ---------- Filosofía ---------- */
+    .philosophy__grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2rem, 6vw, 5.5rem);
+      align-items: center;
+    }
+    .philosophy__body h2 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); margin: 0.7rem 0 1.3rem; }
+    .philosophy__body p { margin-bottom: 1.1rem; }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+      margin-top: 2.4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .pillars__num {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      color: var(--red);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .pillars h4 { font-family: var(--sans); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.4rem; }
+    .pillars p { font-size: 0.88rem; line-height: 1.6; }
+
+    .philosophy__media { position: relative; }
+    .philosophy__media img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .philosophy__media::after {
+      content: "";
+      position: absolute;
+      inset: auto -18px -18px auto;
+      width: 58%;
+      height: 58%;
+      border: 1px solid var(--red);
+      border-radius: var(--radius);
+      z-index: -1;
+    }
+    .philosophy__caption {
+      position: absolute;
+      left: -14px;
+      bottom: 26px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.8rem 1.1rem;
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- Menú ---------- */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2.8rem;
+    }
+    .tab {
+      position: relative;
+      padding: 0 0 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.3s var(--ease);
+    }
+    .tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 0;
+      height: 2px;
+      background: var(--red);
+      transition: width 0.35s var(--ease);
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.is-active { color: var(--ink); }
+    .tab.is-active::after { width: 100%; }
+
+    .menu__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem 1.6rem;
+    }
+    .dish { transition: transform 0.5s var(--ease); }
+    .dish.is-hidden { display: none; }
+    .dish__media {
+      overflow: hidden;
+      border-radius: var(--radius);
+      aspect-ratio: 1 / 1;
+      background: var(--bg-2);
+    }
+    .dish__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease);
+    }
+    .dish:hover .dish__media img { transform: scale(1.06); }
+    .dish__body { padding-top: 1.1rem; }
+    .dish__row { display: flex; align-items: baseline; gap: 0.6rem; }
+    .dish__name { font-size: 1.22rem; font-weight: 600; }
+    .dish__dots { flex: 1 1 auto; border-bottom: 1px dotted var(--line); transform: translateY(-4px); }
+    .dish__price { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--ink); white-space: nowrap; }
+    .dish__desc { font-size: 0.9rem; margin-top: 0.45rem; }
+    .dish__tag {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid rgba(194, 58, 43, 0.35);
+      border-radius: 999px;
+      padding: 0.24rem 0.75rem;
+    }
+
+    /* ---------- Galería ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 210px;
+      gap: 1rem;
+    }
+    .gallery__item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+    .gallery__item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(20, 18, 15, 0.55));
+      opacity: 0;
+      transition: opacity 0.5s var(--ease);
+    }
+    .gallery__item:hover img { transform: scale(1.07); }
+    .gallery__item:hover::after { opacity: 1; }
+    .gallery__item figcaption {
+      position: absolute;
+      left: 1rem;
+      bottom: 0.9rem;
+      z-index: 2;
+      color: var(--cream);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .gallery__item:hover figcaption { opacity: 1; transform: none; }
+    .gallery__item--tall { grid-row: span 2; }
+    .gallery__item--wide { grid-column: span 2; }
+
+    /* ---------- Información ---------- */
+    .info__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: stretch;
+    }
+    .info__list { display: flex; flex-direction: column; }
+    .info__item {
+      display: flex;
+      gap: 1.1rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .info__item:last-child { border-bottom: 1px solid var(--line); }
+    .info__icon { color: var(--red); margin-top: 0.2rem; }
+    .info__item h4 {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+    .info__item p { font-size: 0.95rem; line-height: 1.6; }
+    .info__item a { border-bottom: 1px solid var(--line); transition: color 0.3s, border-color 0.3s; }
+    .info__item a:hover { color: var(--red); border-color: var(--red); }
+    .hours { display: flex; flex-direction: column; gap: 0.3rem; }
+    .hours li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.95rem; }
+    .hours li span:last-child { color: var(--ink); }
+    .demo-note {
+      margin-top: 1.6rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: rgba(194, 58, 43, 0.08);
+      border: 1px solid rgba(194, 58, 43, 0.28);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.1rem;
+    }
+    .demo-note strong { color: var(--red-2); }
+
+    .info__media { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 420px; }
+    .info__media img { width: 100%; height: 100%; object-fit: cover; }
+    .info__card {
+      position: absolute;
+      left: 1.2rem;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      background: rgba(251, 248, 241, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+    }
+    .info__card strong { font-family: var(--display); font-size: 1.15rem; display: block; margin-bottom: 0.2rem; }
+    .info__card span { font-size: 0.82rem; color: var(--muted); }
+    .info__card .tag { display: inline-block; margin-top: 0.6rem; font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
+
+    /* ---------- Reservas ---------- */
+    .reserve {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(5rem, 11vw, 9rem) 0;
+      text-align: center;
+      color: var(--cream);
+    }
+    .reserve__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .reserve__veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(27, 26, 23, 0.9), rgba(27, 26, 23, 0.82)),
+        radial-gradient(80% 120% at 50% 0%, rgba(194, 58, 43, 0.4), transparent 60%);
+    }
+    .reserve__inner { position: relative; z-index: 2; max-width: 640px; margin-inline: auto; }
+    .reserve__inner .eyebrow { color: var(--cream); justify-content: center; }
+    .reserve__inner .eyebrow::before { background: var(--red); }
+    .reserve__inner h2 { color: #fff; font-size: clamp(2.1rem, 5.2vw, 3.4rem); margin: 0.8rem 0 1rem; }
+    .reserve__inner p { color: rgba(244, 239, 228, 0.85); margin-bottom: 2.3rem; }
+    .reserve__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding-top: clamp(3.5rem, 7vw, 5rem);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr 1fr 1.3fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+    }
+    .footer__brand .brand__text { color: var(--cream); }
+    .footer__brand p { color: rgba(244, 239, 228, 0.65); margin: 1.1rem 0 1.4rem; font-size: 0.92rem; max-width: 330px; }
+    .footer__social { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+    .footer__social a {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 239, 228, 0.8);
+      border-bottom: 1px solid rgba(244, 239, 228, 0.25);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .footer__social a:hover { color: var(--red); border-color: var(--red); }
+    .footer__col h4 {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.1rem;
+    }
+    .footer__col ul { display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer__col li { font-size: 0.92rem; color: rgba(244, 239, 228, 0.7); }
+    .footer__col a { transition: color 0.3s; }
+    .footer__col a:hover { color: var(--cream); }
+    .footer__bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem 2rem;
+      padding: 1.7rem 0;
+      border-top: 1px solid rgba(244, 239, 228, 0.12);
+    }
+    .footer__bottom p { font-size: 0.78rem; color: rgba(244, 239, 228, 0.55); }
+    .footer__bottom a { color: rgba(244, 239, 228, 0.85); border-bottom: 1px solid rgba(244, 239, 228, 0.3); }
+
+    /* ---------- WhatsApp flotante ---------- */
+    .wa-float {
+      position: fixed;
+      right: clamp(1rem, 3vw, 1.8rem);
+      bottom: clamp(1rem, 3vw, 1.8rem);
+      right: calc(clamp(1rem, 3vw, 1.8rem) + env(safe-area-inset-right, 0px));
+      bottom: calc(clamp(1rem, 3vw, 1.8rem) + env(safe-area-inset-bottom, 0px));
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--ink);
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.15rem;
+      border-radius: 999px;
+      box-shadow: 0 18px 40px -16px rgba(27, 26, 23, 0.7);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+    }
+    .wa-float:hover { transform: translateY(-3px); background: var(--red); box-shadow: 0 22px 46px -16px rgba(194, 58, 43, 0.8); }
+    .wa-float__icon { width: 22px; height: 22px; fill: currentColor; flex: 0 0 auto; display: block; }
+
+    /* ---------- Animaciones de entrada ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      filter: blur(6px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+    }
+    .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+    html.no-js .reveal { opacity: 1; transform: none; filter: none; }
+    .reveal[data-delay="1"] { transition-delay: 0.1s; }
+    .reveal[data-delay="2"] { transition-delay: 0.2s; }
+    .reveal[data-delay="3"] { transition-delay: 0.3s; }
+    .reveal[data-delay="4"] { transition-delay: 0.4s; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .philosophy__grid,
+      .info__grid { grid-template-columns: 1fr; }
+      .philosophy__media { max-width: 520px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 880px) {
+      .nav__menu {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(84vw, 360px);
+        background: var(--paper);
+        border-left: 1px solid var(--line);
+        padding: 6.5rem 2rem 2rem;
+        transform: translateX(100%);
+        transition: transform 0.45s var(--ease);
+        z-index: 99;
+        box-shadow: -30px 0 60px -40px rgba(27, 26, 23, 0.6);
+      }
+      .nav__menu.is-open { transform: translateX(0); }
+      .nav__menu ul { flex-direction: column; gap: 1.5rem; }
+      .nav__menu a { color: var(--ink); font-size: 1rem; }
+      .nav__toggle { display: flex; }
+      .nav__wa { display: none; }
+      .nav__actions .btn--solid { display: none; }
+      .hero__seal { top: 18%; width: 62px; height: 62px; font-size: 1.7rem; }
+    }
+
+    @media (max-width: 620px) {
+      .pillars { grid-template-columns: 1fr; gap: 1.2rem; }
+      .gallery { grid-template-columns: 1fr; grid-auto-rows: 230px; }
+      .gallery__item--tall,
+      .gallery__item--wide { grid-row: auto; grid-column: auto; }
+      .footer__grid { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; }
+      .hero__vertical { display: none; }
+      .philosophy__caption { left: 0; bottom: 14px; }
+      .wa-float span { display: none; }
+      .wa-float { padding: 0.9rem; }
+      .tabs { gap: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .reveal { opacity: 1; transform: none; filter: none; }
+      .marquee__track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#carta">Saltar a la carta</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Nori House, inicio">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__text">Nori House</span>
+        <span class="brand__kanji" aria-hidden="true">海</span>
+      </a>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#filosofia">Filosofía</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#visitanos">Visítanos</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--solid btn--sm nav__wa" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20en%20Nori%20House." target="_blank" rel="noopener">
+          <svg class="icon icon--fill" width="18" height="18" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.14c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.24-3.3-.69-2.77-1.09-4.54-3.91-4.68-4.09-.14-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34.18 0 .37 0 .53.01.17.01.4-.06.62.47.24.56.8 1.94.87 2.08.07.14.12.31.02.49-.09.18-.14.29-.28.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.24 2.22 1.38.27.14.43.12.59-.07.16-.18.68-.79.86-1.06.18-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.27.14.45.2.52.32.07.11.07.68-.17 1.35Z"/></svg>
+          <span>Reservar</span>
+        </a>
+        <a class="btn btn--line btn--sm" href="#reservar">Reservar mesa</a>
+        <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <img class="hero__bg" src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=1600&h=1000&q=80" width="1600" height="1000" alt="Bandeja de sushi y sashimi recién preparada" fetchpriority="high" decoding="async">
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__seal" aria-hidden="true">乃</div>
+      <span class="hero__vertical" aria-hidden="true">Sushi · Ramen · Izakaya</span>
+      <div class="hero__inner container">
+        <p class="hero__eyebrow reveal">Cocina japonesa contemporánea</p>
+        <h1 class="hero__title reveal" data-delay="1">El sabor de Japón,<br>en clave <em>contemporánea</em></h1>
+        <p class="hero__lead reveal" data-delay="2">Sushi de temporada, ramen de caldo lento e izakaya para compartir. Producto seleccionado cada mañana, técnica clásica y un punto de autor.</p>
+        <div class="hero__actions reveal" data-delay="3">
+          <a class="btn btn--solid" href="#carta">Ver la carta</a>
+          <a class="btn btn--ghost-light" href="#reservar">Reservar mesa</a>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#filosofia" aria-label="Desplázate hacia abajo">Desliza<span aria-hidden="true"></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Omakase</span><span>Sushi</span><span>Sashimi</span><span>Ramen</span><span>Izakaya</span><span>Sake</span>
+        <span>Omakase</span><span>Sushi</span><span>Sashimi</span><span>Ramen</span><span>Izakaya</span><span>Sake</span>
+      </div>
+    </div>
+
+    <!-- FILOSOFÍA -->
+    <section class="philosophy section" id="filosofia">
+      <div class="container philosophy__grid">
+        <div class="philosophy__body">
+          <p class="eyebrow reveal">Filosofía</p>
+          <h2 class="reveal" data-delay="1">Menos, pero mejor.</h2>
+          <p class="reveal" data-delay="2">En Nori House creemos que la cocina japonesa es, sobre todo, una cuestión de respeto: al producto, a la estación y al comensal. Por eso trabajamos con pocos ingredientes, tratados con precisión y servidos en su mejor momento.</p>
+          <p class="reveal" data-delay="3">Nada sobra. Cada pieza de nigiri, cada bol de ramen y cada plato de izakaya busca un equilibrio sereno entre tradición y presente.</p>
+          <div class="pillars">
+            <div class="reveal">
+              <span class="pillars__num">01</span>
+              <h4>Selección diaria</h4>
+              <p>Pescado y verdura elegidos cada mañana según el mercado.</p>
+            </div>
+            <div class="reveal" data-delay="1">
+              <span class="pillars__num">02</span>
+              <h4>Técnica tradicional</h4>
+              <p>Cortes, curados y caldos elaborados con método clásico.</p>
+            </div>
+            <div class="reveal" data-delay="2">
+              <span class="pillars__num">03</span>
+              <h4>Producto de temporada</h4>
+              <p>Una carta viva que cambia al ritmo de las estaciones.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="philosophy__media reveal" data-delay="1">
+          <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=1000&h=1250&q=80" width="1000" height="1250" alt="Chef preparando sushi con precisión" loading="lazy" decoding="async">
+          <span class="philosophy__caption">“El equilibrio lo es todo.”</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚ -->
+    <section class="menu section section--tint" id="carta">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal">La carta</p>
+          <h2 class="reveal" data-delay="1">Selección de temporada</h2>
+          <p class="section__lead reveal" data-delay="2">Una carta breve que cambia con el mercado. Precios de demostración.</p>
+        </header>
+
+        <div class="tabs reveal" role="tablist" aria-label="Filtrar la carta">
+          <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">Todo</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="sushi">Sushi &amp; Sashimi</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="ramen">Ramen</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="izakaya">Izakaya</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="postres">Postres</button>
+        </div>
+
+        <div class="menu__grid">
+          <article class="dish reveal" data-cat="sushi">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Selección de nigiri de pescado" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Nigiri selección</h3><span class="dish__dots"></span><span class="dish__price">18,00&nbsp;€</span></div>
+              <p class="dish__desc">Seis piezas de pescado de temporada sobre arroz templado.</p>
+              <span class="dish__tag">6 piezas</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="sushi">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Uramaki enrollado con sésamo" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Uramaki del chef</h3><span class="dish__dots"></span><span class="dish__price">16,50&nbsp;€</span></div>
+              <p class="dish__desc">Arroz al exterior, aguacate, pepino y un toque cítrico.</p>
+              <span class="dish__tag">8 piezas</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="sushi">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Sashimi de pescado fresco en láminas" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Sashimi de temporada</h3><span class="dish__dots"></span><span class="dish__price">21,00&nbsp;€</span></div>
+              <p class="dish__desc">Láminas finas de pescado, wasabi fresco y shiso.</p>
+              <span class="dish__tag">Sin arroz</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="sushi">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Maki cortado en plato de cerámica" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Maki cítrico</h3><span class="dish__dots"></span><span class="dish__price">14,00&nbsp;€</span></div>
+              <p class="dish__desc">Rollo clásico con yuzu, sésamo tostado y alga nori.</p>
+              <span class="dish__tag">8 piezas</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="ramen">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Bol de ramen tonkotsu con huevo marinado" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Ramen tonkotsu</h3><span class="dish__dots"></span><span class="dish__price">15,50&nbsp;€</span></div>
+              <p class="dish__desc">Caldo de cerdo cocido 12 horas, huevo ajitama y cerdo braseado.</p>
+              <span class="dish__tag">Caldo lento</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="ramen">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Ramen shoyu con cebolleta" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Ramen shoyu</h3><span class="dish__dots"></span><span class="dish__price">14,50&nbsp;€</span></div>
+              <p class="dish__desc">Caldo claro de soja, pollo, bambú y cebolleta fresca.</p>
+              <span class="dish__tag">Clásico</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="ramen">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1591814468924-caf88d1232e1?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Ramen miso con verduras" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Ramen miso picante</h3><span class="dish__dots"></span><span class="dish__price">15,00&nbsp;€</span></div>
+              <p class="dish__desc">Pasta de miso, aceite de guindilla, maíz y germinado.</p>
+              <span class="dish__tag">Picante</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="ramen">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Ramen vegetariano con setas" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Ramen vegetal</h3><span class="dish__dots"></span><span class="dish__price">13,50&nbsp;€</span></div>
+              <p class="dish__desc">Caldo de kombu y setas shiitake, tofu y verduras de temporada.</p>
+              <span class="dish__tag">Vegetariano</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="izakaya">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Gyozas doradas a la plancha" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Gyozas de la casa</h3><span class="dish__dots"></span><span class="dish__price">9,50&nbsp;€</span></div>
+              <p class="dish__desc">Cinco empanadillas a la plancha con salsa ponzu.</p>
+              <span class="dish__tag">Para compartir</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="izakaya">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Bao al vapor con relleno" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Bao al vapor</h3><span class="dish__dots"></span><span class="dish__price">10,50&nbsp;€</span></div>
+              <p class="dish__desc">Dos panes al vapor con cerdo glaseado y pepinillo.</p>
+              <span class="dish__tag">Izakaya</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="izakaya">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1607301405390-d831c242f59b?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Karaage crujiente con lima" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Karaage de pollo</h3><span class="dish__dots"></span><span class="dish__price">11,00&nbsp;€</span></div>
+              <p class="dish__desc">Pollo crujiente marinado en jengibre con mayo yuzu.</p>
+              <span class="dish__tag">Frito</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="postres">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1541696490-8744a5dc0228?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Mochi de helado en plato" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Mochi de helado</h3><span class="dish__dots"></span><span class="dish__price">6,50&nbsp;€</span></div>
+              <p class="dish__desc">Tres mochis artesanos: matcha, sésamo negro y mango.</p>
+              <span class="dish__tag">Dulce</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="postres">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Dorayaki relleno de crema" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Dorayaki</h3><span class="dish__dots"></span><span class="dish__price">5,50&nbsp;€</span></div>
+              <p class="dish__desc">Tortita japonesa rellena de crema de judía azuki.</p>
+              <span class="dish__tag">Tradicional</span>
+            </div>
+          </article>
+
+          <article class="dish reveal" data-cat="postres">
+            <div class="dish__media"><img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=1000&h=1000&q=80" width="1000" height="1000" alt="Postre de matcha con té verde" loading="lazy" decoding="async"></div>
+            <div class="dish__body">
+              <div class="dish__row"><h3 class="dish__name">Tarta de matcha</h3><span class="dish__dots"></span><span class="dish__price">7,00&nbsp;€</span></div>
+              <p class="dish__desc">Bizcocho suave de té verde con crema de queso ligera.</p>
+              <span class="dish__tag">Matcha</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="gallery-section section" id="galeria">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal">El espacio</p>
+          <h2 class="reveal" data-delay="1">Galería</h2>
+          <p class="section__lead reveal" data-delay="2">Un comedor sereno, madera clara, cerámica y luz cálida.</p>
+        </header>
+        <div class="gallery">
+          <figure class="gallery__item gallery__item--tall reveal">
+            <img src="https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=1200&h=1500&q=80" width="1200" height="1500" alt="Interior del comedor con madera clara" loading="lazy" decoding="async">
+            <figcaption>El comedor</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--wide reveal" data-delay="1">
+            <img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=1200&h=800&q=80" width="1200" height="800" alt="Farolillos japoneses encendidos" loading="lazy" decoding="async">
+            <figcaption>Luz de farolillos</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" data-delay="2">
+            <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=1200&h=800&q=80" width="1200" height="800" alt="Callejón de la ciudad de noche" loading="lazy" decoding="async">
+            <figcaption>El barrio</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" data-delay="3">
+            <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?auto=format&fit=crop&w=1200&h=1500&q=80" width="1200" height="1500" alt="Equipo de cocina preparando platos" loading="lazy" decoding="async">
+            <figcaption>En la barra</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--wide reveal" data-delay="4">
+            <img src="https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=1200&h=800&q=80" width="1200" height="800" alt="Mesa preparada para la cena" loading="lazy" decoding="async">
+            <figcaption>Mesa preparada</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMACIÓN -->
+    <section class="info section section--tint" id="visitanos">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal">Visítanos</p>
+          <h2 class="reveal" data-delay="1">Información y horarios</h2>
+        </header>
+        <div class="info__grid">
+          <div class="info__list">
+            <div class="info__item reveal">
+              <svg class="icon icon--fill info__icon" width="22" height="22" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+              <div>
+                <h4>Dirección</h4>
+                <p>Calle Ejemplo 8<br>Ciudad Demo, CP 00000</p>
+              </div>
+            </div>
+
+            <div class="info__item reveal" data-delay="1">
+              <svg class="icon icon--fill info__icon" width="22" height="22" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.6-3.5 2a1 1 0 0 1-1-1.7l2.5-1.4V7a1 1 0 0 1 2 0Z"/></svg>
+              <div>
+                <h4>Horario</h4>
+                <ul class="hours">
+                  <li><span>Martes – Domingo</span><span>13:00 – 16:00</span></li>
+                  <li><span>Cena</span><span>20:00 – 23:30</span></li>
+                  <li><span>Lunes</span><span>Cerrado</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="info__item reveal" data-delay="2">
+              <svg class="icon icon--fill info__icon" width="22" height="22" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.4.55 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .55 3.4 1 1 0 0 1-.25 1Z"/></svg>
+              <div>
+                <h4>Contacto</h4>
+                <p><a href="tel:+34600000000">+34 600 000 000</a><br><a href="mailto:hola@nori-demo.com">hola@nori-demo.com</a></p>
+              </div>
+            </div>
+
+            <div class="info__item reveal" data-delay="3">
+              <svg class="icon icon--fill info__icon" width="22" height="22" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.14c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.24-3.3-.69-2.77-1.09-4.54-3.91-4.68-4.09-.14-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34.18 0 .37 0 .53.01.17.01.4-.06.62.47.24.56.8 1.94.87 2.08.07.14.12.31.02.49-.09.18-.14.29-.28.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.24 2.22 1.38.27.14.43.12.59-.07.16-.18.68-.79.86-1.06.18-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.27.14.45.2.52.32.07.11.07.68-.17 1.35Z"/></svg>
+              <div>
+                <h4>Reservas</h4>
+                <p><a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20en%20Nori%20House." target="_blank" rel="noopener">WhatsApp de demostración</a></p>
+              </div>
+            </div>
+
+            <p class="demo-note reveal" data-delay="4">
+              <strong>Sitio de demostración:</strong> la dirección, el teléfono y el número de WhatsApp son ficticios y solo se usan como ejemplo.
+            </p>
+          </div>
+
+          <div class="info__media reveal" data-delay="1">
+            <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&h=1400&q=80" width="1200" height="1400" alt="Entrada del local con farolillos al atardecer" loading="lazy" decoding="async">
+            <div class="info__card">
+              <strong>Nori House</strong>
+              <span>Calle Ejemplo 8 · Ciudad Demo</span>
+              <span class="tag">Mapa de demostración</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section class="reserve" id="reservar">
+      <img class="reserve__bg" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1600&h=900&q=80" width="1600" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="reserve__veil" aria-hidden="true"></div>
+      <div class="container reserve__inner">
+        <p class="eyebrow reveal">Reservas</p>
+        <h2 class="reveal" data-delay="1">Reserva tu mesa</h2>
+        <p class="reveal" data-delay="2">Escríbenos por WhatsApp y confirmamos tu reserva en minutos. Aceptamos grupos y experiencias omakase bajo petición.</p>
+        <div class="reserve__actions reveal" data-delay="3">
+          <a class="btn btn--solid" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20en%20Nori%20House." target="_blank" rel="noopener">
+            <svg class="icon icon--fill" width="18" height="18" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.14c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.24-3.3-.69-2.77-1.09-4.54-3.91-4.68-4.09-.14-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34.18 0 .37 0 .53.01.17.01.4-.06.62.47.24.56.8 1.94.87 2.08.07.14.12.31.02.49-.09.18-.14.29-.28.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.24 2.22 1.38.27.14.43.12.59-.07.16-.18.68-.79.86-1.06.18-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.27.14.45.2.52.32.07.11.07.68-.17 1.35Z"/></svg>
+            Reservar por WhatsApp
+          </a>
+          <a class="btn btn--ghost-light" href="#visitanos">Cómo llegar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__col footer__brand">
+        <a class="brand" href="#top">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <span class="brand__text">Nori House</span>
+        </a>
+        <p>Cocina japonesa contemporánea en un espacio sereno. Sushi, ramen e izakaya de temporada.</p>
+        <div class="footer__social" aria-label="Redes sociales (demostración)">
+          <a href="#" aria-label="Instagram (demostración)">Instagram</a>
+          <a href="#" aria-label="Facebook (demostración)">Facebook</a>
+          <a href="#" aria-label="TripAdvisor (demostración)">TripAdvisor</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="#filosofia">Filosofía</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#reservar">Reservas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Horario</h4>
+        <ul class="hours">
+          <li><span>Mar–Dom</span><span>13:00–16:00</span></li>
+          <li><span>Cena</span><span>20:00–23:30</span></li>
+          <li><span>Lunes</span><span>Cerrado</span></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>Calle Ejemplo 8, Ciudad Demo</li>
+          <li><a href="tel:+34600000000">+34 600 000 000</a></li>
+          <li><a href="mailto:hola@nori-demo.com">hola@nori-demo.com</a></li>
+          <li><a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20en%20Nori%20House." target="_blank" rel="noopener">WhatsApp (demo)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year">2026</span> Nori House · Sitio de demostración.</p>
+      <p>Fotografías de <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a> (Unsplash License). Datos y número de WhatsApp ficticios.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a class="wa-float" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20en%20Nori%20House." target="_blank" rel="noopener" aria-label="Reservar por WhatsApp (número de demostración)">
+    <svg class="wa-float__icon" width="22" height="22" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.14c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.24-3.3-.69-2.77-1.09-4.54-3.91-4.68-4.09-.14-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34.18 0 .37 0 .53.01.17.01.4-.06.62.47.24.56.8 1.94.87 2.08.07.14.12.31.02.49-.09.18-.14.29-.28.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.24 2.22 1.38.27.14.43.12.59-.07.16-.18.68-.79.86-1.06.18-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.27.14.45.2.52.32.07.11.07.68-.17 1.35Z"/></svg>
+    <span>Reservar</span>
+  </a>
+
+  <script>
+    /* =========================================================
+       Nori House — Interacciones
+       ========================================================= */
+    (function () {
+      "use strict";
+
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- Header: estado al hacer scroll ---------- */
+      var header = document.querySelector(".site-header");
+
+      function onScrollHeader() {
+        var y = window.scrollY || window.pageYOffset;
+        if (header) header.classList.toggle("is-scrolled", y > 60);
+      }
+      onScrollHeader();
+
+      /* ---------- Menú móvil ---------- */
+      var toggle = document.getElementById("nav-toggle");
+      var menu = document.getElementById("nav-menu");
+
+      function closeMenu() {
+        if (!menu || !toggle) return;
+        menu.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Abrir menú");
+      }
+
+      if (toggle && menu) {
+        toggle.addEventListener("click", function () {
+          var open = menu.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+        });
+
+        menu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeMenu();
+        });
+      }
+
+      /* ---------- Aparición al hacer scroll ---------- */
+      var revealEls = document.querySelectorAll(".reveal");
+
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      } else {
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      /* ---------- Filtros de la carta ---------- */
+      var tabs = document.querySelectorAll(".tab");
+      var dishes = document.querySelectorAll(".dish");
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var filter = tab.getAttribute("data-filter");
+
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+
+          dishes.forEach(function (dish) {
+            var show = filter === "all" || dish.getAttribute("data-cat") === filter;
+            dish.classList.toggle("is-hidden", !show);
+            if (show) {
+              dish.classList.remove("is-visible");
+              void dish.offsetWidth;
+              dish.classList.add("is-visible");
+            }
+          });
+        });
+      });
+
+      /* ---------- Año dinámico ---------- */
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
